@@ -69,7 +69,7 @@ export default function BottleGuide() {
           data-y="40"
           data-duration="0.8"
         >
-          Propane Tank - Propane in Norwood, MA
+          Propane Tank Refill - Propane in Norwood, MA
         </h2>
 
         <div
