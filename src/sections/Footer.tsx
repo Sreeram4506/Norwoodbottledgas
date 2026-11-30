@@ -1,3 +1,4 @@
+import { Facebook } from 'lucide-react';
 import { useContactDetails } from '@/config/siteContent';
 
 const quickLinks = [
@@ -41,6 +42,16 @@ export default function Footer() {
             <p className="font-body text-sm text-white/40 mt-3">
               Your top source for propane and grill services and repair
             </p>
+            <a
+              href="https://www.facebook.com/share/1JLTptjRKD/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Norwood Bottled Gas on Facebook"
+              className="inline-flex items-center gap-2 mt-4 text-white/60 hover:text-white transition-colors duration-200"
+            >
+              <Facebook size={18} />
+              <span className="font-body text-sm">Facebook</span>
+            </a>
           </div>
 
           {/* Quick Links */}
