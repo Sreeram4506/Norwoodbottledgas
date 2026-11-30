@@ -3,12 +3,17 @@ import { connectDB } from '../server/db.js';
 import { ensureAdminSeeded } from '../server/seed.js';
 import app from '../server/index.js';
 
+// Single fixed serverless function for the whole API. A `vercel.json` rewrite
+// sends every `/api/*` request here (including nested paths like
+// `/api/auth/login`), which a `[...path]` catch-all file did NOT reliably match
+// on Vercel — nested routes returned a platform 404 and never reached Express,
+// breaking all auth/admin endpoints. Express then routes by the original URL.
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     await connectDB();
-    // Unlike the dev/standalone entrypoints, the serverless path has no startup
-    // step, so without this the default admin account never exists on the
-    // deployed site and admin login always fails.
+    // The serverless path has no startup step (unlike dev-server.ts / start.ts),
+    // so without this the default admin account never exists on the deployed
+    // site and admin login always fails.
     await ensureAdminSeeded();
   } catch (err) {
     console.error('[api] Database connection failed:', err);
