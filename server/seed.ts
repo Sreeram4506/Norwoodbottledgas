@@ -251,6 +251,24 @@ export async function seedDefaultAdmin() {
   }
 }
 
+// Vercel's serverless entry (api/[...path].ts) opens a DB connection per cold
+// start but has no startup hook like dev-server.ts / start.ts, so the default
+// admin was never created on the deployed site and admin login always failed.
+// Seed it lazily on the first request and cache the promise so the lookup runs
+// once per warm instance rather than on every request. A failure clears the
+// cache so a later request can retry instead of being stuck.
+let adminSeedPromise: Promise<void> | null = null;
+
+export function ensureAdminSeeded(): Promise<void> {
+  if (!adminSeedPromise) {
+    adminSeedPromise = seedDefaultAdmin().catch((err) => {
+      adminSeedPromise = null;
+      throw err;
+    });
+  }
+  return adminSeedPromise;
+}
+
 async function main() {
   await connectDB();
   await seedDefaultAdmin();
